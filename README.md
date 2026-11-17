@@ -97,9 +97,16 @@ server {
 }
 ```
 
-Add the port 80 block first, run `certbot --nginx -d status.srating.io`, then add the 443 block.
-The 443 block names a certificate that does not exist until certbot has run, so the other order
-fails `nginx -t`.
+Add that block exactly as shown, with no `listen` line and no certificate lines, so it serves on
+port 80. Then run `certbot --nginx -d status.srating.io`. Certbot adds the 443 listener and the
+certificate lines to the block and writes the port 80 redirect block itself.
+
+Do not write the port 80 redirect by hand first. Certbot turns the block it finds into the 443
+block, redirect included, and every https request then redirects to itself
+(`ERR_TOO_MANY_REDIRECTS`). A 443 block pasted in afterwards does not help: it is a second server
+for the same name, and nginx ignores it with a "conflicting server name" warning. If that has
+happened, delete the block that has both `listen 443 ssl` and `return 301`, then
+`nginx -t && systemctl reload nginx`. Check with `curl -I`, because browsers cache the 301.
 
 ## Incidents
 
