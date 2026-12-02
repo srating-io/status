@@ -94,8 +94,9 @@ chown -R "$USER":"$USER" /var/www/status.srating.io    # the user pm2 runs the s
 
 DNS: an A record for `status.srating.io` pointing at the droplet.
 
-nginx: the two `status.srating.io` server blocks are in `sports-scraper/nginx_config.md`, with the
-rest of the config. The part specific to this page:
+nginx: the two `status.srating.io` server blocks are in `srating.io-servers/nginx/default.conf`, with
+the rest of the config, and `srating.io-servers/nginx/install-nginx.sh` applies it. The part specific
+to this page:
 
 ```nginx
 server {
@@ -115,9 +116,10 @@ server {
 }
 ```
 
-Add the port 80 block first, run `certbot --nginx -d status.srating.io`, then add the 443 block.
-The 443 block names a certificate that does not exist until certbot has run, so the other order
-fails `nginx -t`.
+The 443 block names a certificate that does not exist until certbot has run. With no certificate,
+the installer changes nothing and prints `certbot certonly --nginx --cert-name status.srating.io -d
+status.srating.io`; run it, then rerun the installer. Use `certonly`: plain `certbot --nginx` edits
+the live config, and the next install overwrites that edit.
 
 ## Incidents
 
