@@ -33,6 +33,10 @@ const SERVICES = [
   { key: 'stripe', name: 'Billing', group: 'Billing', latency: 120 },
   // the pipeline check is whether the scraper manager is running, which has no response time
   { key: 'pipeline', name: 'Data pipeline', group: 'Data', latency: null },
+  { key: 'proxy', name: 'Proxy', group: 'Data', latency: 480 },
+  { key: 'source', name: 'Stats source', group: 'Data', latency: 150 },
+  // reported by the socket watchers, which have no response time to give
+  { key: 'livefeed', name: 'Live feed', group: 'Data', latency: null },
 ];
 
 const SCENARIOS = {

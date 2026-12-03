@@ -48,6 +48,11 @@ The Data pipeline card means "the scraper manager is running". The prober is for
 with it, so the prober can only ever report it up. A stale snapshot is the real signal, and the page
 shows the pipeline as Down whenever it sees one.
 
+The rest of the Data group is what the scraper depends on outside srating.io. Proxy is the isp exit
+ring, up while any exit answers and degraded while some do not. Stats source only says the source's
+edge answers, since its bot wall refuses the probe itself. Live feed is reported by the socket
+watchers during game windows and reads Operational between them, when there is nothing to stream.
+
 ## Working on it
 
 ```bash
